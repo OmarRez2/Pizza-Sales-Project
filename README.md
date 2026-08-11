@@ -2,9 +2,11 @@
 
 Power BI and SQL project analyzing sales performance, order behavior, product mix, and demand patterns across 48,620 transaction lines.
 
-<p align="center">
-  <img src="./Pizza%20Sales%20Images/pizza-slice.png" alt="Pizza sales icon" width="120">
-</p>
+## Dashboard preview
+
+![Pizza Sales dashboard](./dashboard-preview.png)
+
+_Example filtered view: Chicken category selected. The headline KPIs below cover the complete dataset._
 
 ## Project overview
 
