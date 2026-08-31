@@ -2,6 +2,14 @@
 
 Power BI and SQL project analyzing sales performance, order behavior, product mix, and demand patterns across 48,620 transaction lines.
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-View%20case%20study-2563eb?style=flat-square)](https://omarrez2.github.io/projects/pizza-sales-performance/) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-f2c811?style=flat-square&logo=powerbi&logoColor=111827) ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-cc2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+
+**Full portfolio case study:** [omarrez2.github.io/projects/pizza-sales-performance](https://omarrez2.github.io/projects/pizza-sales-performance/)
+
+## Decision focus
+
+Translate product and time patterns into practical staffing, inventory, promotion, and menu decisions.
+
 ## Dashboard preview
 
 ![Pizza Sales dashboard](./dashboard-preview.png)
@@ -29,6 +37,12 @@ The project transforms detailed pizza order data into an interactive sales dashb
 - The Classic category led revenue with approximately $220.1K and volume with 14,888 pizzas.
 - The Thai Chicken Pizza was the top product by revenue at $43,434.25.
 - The Classic Deluxe Pizza led unit sales among the highest-volume products with 2,453 pizzas.
+
+## Recommended actions
+
+- Plan staffing and ingredient availability around Friday demand peaks.
+- Feature high-value Large pizzas and top-selling products in bundles while monitoring average order value.
+- Review consistently weak products for pricing, placement, or retirement after validating margin.
 
 ## Analysis coverage
 
