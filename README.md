@@ -1,83 +1,84 @@
-# Pizza Sales Performance Analysis
+# Pizza sales performance
 
-Power BI and SQL project analyzing sales performance, order behavior, product mix, and demand patterns across 48,620 transaction lines.
+<p>
+  <picture>
+    <source media="(max-width: 1011px)" srcset="assets/finding-phone.svg">
+    <img src="assets/finding.svg" width="100%" alt="Pizza Sales: the single busiest hour is Thursday at 1 pm, with 438 orders. The heatmap shows orders by weekday and hour in 2015: lunch is busiest Monday to Friday, evenings on Friday and Saturday.">
+  </picture>
+</p>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-View%20case%20study-2563eb?style=flat-square)](https://omarrez2.github.io/projects/pizza-sales-performance/) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-f2c811?style=flat-square&logo=powerbi&logoColor=111827) ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-cc2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+The chart covers 21,350 orders in 2015. Friday has the most of them: 3,538.
 
-**Full portfolio case study:** [omarrez2.github.io/projects/pizza-sales-performance](https://omarrez2.github.io/projects/pizza-sales-performance/)
+[Case study](https://omarrez2.github.io/projects/pizza-sales-performance/) · [Power BI report](Pizza%20Sales.pbix) · [SQL queries](Pizza%20Sales.sql)
 
-## Decision focus
+![Best and Worst Sellers page of the Pizza Sales report, filtered to the Chicken category: five KPI cards and bar charts of the top and bottom five pizzas by revenue, quantity and orders.](dashboard-preview.png)
 
-Translate product and time patterns into practical staffing, inventory, promotion, and menu decisions.
+_The Chicken category is selected here, so the cards cover chicken pizzas only and the charts rank only that category. The text panel on the left still names pizzas from the whole menu._
 
-## Dashboard preview
+## The question
 
-![Pizza Sales dashboard](./dashboard-preview.png)
+What sells, when does demand peak, and which pizzas underperform? The data is one year (2015) of order lines.
 
-_Example filtered view: Chicken category selected. The headline KPIs below cover the complete dataset._
+## Headline figures
 
-## Project overview
-
-The project transforms detailed pizza order data into an interactive sales dashboard. It tracks headline KPIs, identifies demand patterns by day and month, compares category and size performance, and ranks the best- and worst-performing products.
-
-## Key KPIs
-
-| Metric | Result |
+| Measure | Result |
 |---|---:|
-| Total revenue | $817,860.05 |
-| Total orders | 21,350 |
+| Revenue | $817,860.05 |
+| Orders | 21,350 |
 | Pizzas sold | 49,574 |
 | Average order value | $38.31 |
 | Average pizzas per order | 2.32 |
 
-## Key findings
+## What I found
 
-- Friday was the busiest day with 3,538 orders.
-- Large pizzas generated the most revenue at approximately $375.3K.
-- The Classic category led revenue with approximately $220.1K and volume with 14,888 pizzas.
-- The Thai Chicken Pizza was the top product by revenue at $43,434.25.
-- The Classic Deluxe Pizza led unit sales among the highest-volume products with 2,453 pizzas.
+- **When orders arrive:** Friday leads the week with 3,538 orders, including 1,849 from 5 pm. Planning by day alone would miss the Thursday lunch peak.
+- **Size:** Large pizzas bring in $375.3K, 46% of revenue.
+- **Category:** Classic leads on revenue ($220.1K) and on quantity (14,888 pizzas).
+- **Best sellers:** Thai Chicken earns the most ($43,434.25). Classic Deluxe sells the most (2,453).
+- **Weakest seller:** Brie Carre is last on revenue ($11,588.50) and on quantity (490).
 
-## Recommended actions
+My advice from this: plan staff and ingredients by day and hour together, and check margin before dropping a weak pizza. These are suggestions and have not been tested.
 
-- Plan staffing and ingredient availability around Friday demand peaks.
-- Feature high-value Large pizzas and top-selling products in bundles while monitoring average order value.
-- Review consistently weak products for pricing, placement, or retirement after validating margin.
+## What I built
 
-## Analysis coverage
+A Power BI report with two pages and a set of T-SQL queries.
 
-- Revenue, orders, quantity, average order value, and basket size
-- Daily and monthly demand trends
-- Revenue share by pizza category and size
-- Top and bottom products by revenue
-- Top and bottom products by quantity sold
+- **Home:** headline figures, orders by weekday and by month, revenue share by category and size, and pizzas sold by category.
+- **Best / Worst Sellers:** top and bottom five pizzas by revenue, quantity and number of orders.
 
-## Technology
+Both pages filter by category and date.
 
-- Power BI and DAX
-- SQL Server and T-SQL
-- Excel / CSV data preparation
+The SQL file answers one question per query: the headline figures, orders by weekday and month, category and size shares, and the top and bottom five by revenue and by quantity. It does not rank pizzas by number of orders or break orders down by hour.
 
-## Repository guide
+## How the numbers were checked
 
-| Path | Purpose |
-|---|---|
-| `Pizza Sales.pbix` | Interactive Power BI dashboard |
-| `Pizza Sales.sql` | KPI, trend, category, size, and product queries |
-| `pizza_sales.csv` | Transaction-level source data |
-| `pizza_sales_excel_file.xlsx` | Excel version of the dataset |
-| `Pizza Sales Images/` | Dashboard icons and visual assets |
+- The SQL queries were run in SQL Server. Headline figures, weekday and month counts, shares and rankings match a separate pandas calculation on `pizza_sales.csv`.
+- Orders are counted by distinct order ID, so an order with several lines counts once.
+- The hour-by-weekday figures were computed from the CSV with pandas. Neither the report nor the SQL file shows them.
 
-## How to explore
+## What the data cannot show
+
+- There are no costs, so it cannot show profit.
+- One year cannot separate a seasonal pattern from a one-off.
+- This is a public dataset. I have not confirmed its original source.
+
+## How to run it
 
 1. Open `Pizza Sales.pbix` in Power BI Desktop.
-2. Use the dashboard filters to explore performance by category, size, and time period.
-3. Run `Pizza Sales.sql` against a SQL Server database containing the `pizza_sales` table to reproduce the KPI calculations.
+2. For the SQL, load `pizza_sales.csv` into a table named `pizza_sales` in a SQL Server database named `Pizza DB`. The CSV writes dates as day-month-year, so import `order_date` as a date in that order.
+3. Run `Pizza Sales.sql`.
 
-## Data note
+## Files
 
-The dataset is published for educational and portfolio analysis. Confirm the original source and redistribution terms before using it commercially.
+| File | What it is |
+|---|---|
+| [Pizza Sales.pbix](Pizza%20Sales.pbix) | The Power BI report |
+| [Pizza Sales.sql](Pizza%20Sales.sql) | KPI, trend, share and ranking queries |
+| [pizza_sales.csv](pizza_sales.csv) | Order-line source data |
+| [pizza_sales_excel_file.xlsx](pizza_sales_excel_file.xlsx) | Excel copy of the data |
+| [Pizza Sales Images](Pizza%20Sales%20Images/) | Icons used in the report |
+| [dashboard-preview.png](dashboard-preview.png) | Screenshot of the Best / Worst Sellers page |
 
-## Author
+Check the dataset's original source and terms before using it commercially.
 
-[OmarRez2](https://github.com/OmarRez2)
+Built by [Omar Rezk](https://omarrez2.github.io) · [LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/) · [More projects](https://omarrez2.github.io/projects/)
