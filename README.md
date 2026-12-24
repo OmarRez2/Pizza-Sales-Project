@@ -1,6 +1,13 @@
 # Pizza sales performance
 
-Friday has the most orders, but the single busiest hour is Thursday at 1 pm, with 438 orders across the year.
+<p>
+  <picture>
+    <source media="(max-width: 1011px)" srcset="assets/finding-phone.svg">
+    <img src="assets/finding.svg" width="100%" alt="Pizza Sales: the single busiest hour is Thursday at 1 pm, with 438 orders. The heatmap shows orders by weekday and hour in 2015: lunch is busiest Monday to Friday, evenings on Friday and Saturday.">
+  </picture>
+</p>
+
+The chart covers 21,350 orders in 2015. Friday has the most of them: 3,538.
 
 [Case study](https://omarrez2.github.io/projects/pizza-sales-performance/) · [Power BI report](Pizza%20Sales.pbix) · [SQL queries](Pizza%20Sales.sql)
 
